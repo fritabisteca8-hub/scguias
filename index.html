@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="generator" content="Loja Integrada" />
+    <meta name="robots" content="index, follow" />
+    <link rel="manifest" href="/manifest.json" /> <script type="text/javascript">
+   window.li_events_ctx = {"env":"production","context":{"environment":"production","app":"dot-render","theme":"buscaintegrada-dev-new-20261105-kwwo","abtest_theme":null},"location":{"type":"home","path":"/","querystring":""},"store":{"id":2490734,"name":"Busca Integrada","slug":"buscaintegrada","test_account":false,"li_search":true},"customer":{"logged_in":false,"group":null},"product":null,"category":null,"brand":null};
+ </script>
+ <script defer src="https://cdn.awsli.com.br/public/render/static/prod/events/li-metrics.min.js?v=db9efbc" fetchpriority="low"></script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="i-6Iuyg2vSb5oClqO6-Ggt62k1RrqbYoW-w17gt7juU" />
+<meta name="google-adsense-account" content="ca-pub-7551430882444225">
+<title>Busca Integrada</title>
+<link rel="icon" href="https://lojaintegrada.com.br/favicon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" />
+<script defer src="https://unpkg.com/alpinejs"></script>
+<script defer src="https://cdn.awsli.com.br/public/render/theme_assets/2490/2490734/buscaintegrada-dev-new-20261105-kwwo/htmx207.min.js"></script>
+<script src="https://unpkg.com/typed.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/combine/npm/daisyui@5/base/rootscrollgutter.css,npm/daisyui@5/base/scrollbar.css,npm/daisyui@5/base/rootcolor.css,npm/daisyui@5/base/rootscrolllock.css,npm/daisyui@5/base/reset.css,npm/daisyui@5/base/svg.css,npm/daisyui@5/base/properties.css,npm/daisyui@5/components/modal.css,npm/daisyui@5/theme/light.css" rel="stylesheet" type="text/css" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        boxShadow: {
+          card: '0px 15px 30px rgba(0, 0, 0, 0.1)',
+        },
+        colors: {
+          'base-1': '#ffffff',
+          'base-2': '#f8f8f9',
+          'base-3': '#e8e9eb',
+          'inverted-1': '#371e56',
+          'inverted-2': '#525b65',
+          'on-base-2': '#525b65',
+          'on-base-3': '#a0a8b6',
+          primary: '#2bc4c3',
+          'primary-dark': '#0c9898',
+          'primary-light': '#e4f3f3',
+          transparent: 'transparent',
+        },
+        fontFamily: {
+          sans: 'Inter, sans-serif',
+        },
+        fontSize: {
+          f2: '2.25rem',
+          f3: '1.5rem',
+          f4: '1.25rem',
+          f5: '1rem',
+          f6: '.875rem',
+          f7: '.75rem',
+          f8: '.625rem',
+        },
+        letterSpacing: {
+          3: '-0.01875rem',
+          4: '-0.025rem',
+          5: '-0.03125rem',
+        },
+        size: {
+          product: '335px',
+          shelf: '185px',
+          'shelf-m': '135px',
+        },
+      }
+    }
+  }
+</script>
+<style type="text/tailwindcss">
+  html {
+    @apply h-full;
+  }
+  
+  body {
+    @apply flex flex-col h-full text-f6 leading-6 tracking-4 text-inverted-1;
+  }
+
+  /* Menu dropdown simples */
+  .dropdown-menu {
+      display: none;
+      position: absolute;
+      z-index: 10;
+  }
+  
+  .dropdown:hover .dropdown-menu {
+      display: block;
+  }
+</style>
+<!-- END OF HEAD -->
+</head>
+<body>
+    <!-- START OF BODY --><header class="bg-white shadow">
+    <div class="flex lg:grid grid-cols-4 gap-x-4 w-full max-w-7xl mx-auto px-5 py-5 lg:py-10">
+        <div class="flex items-center shrink-0">
+          <a href="/">
+            <picture>
+              <source
+                srcSet="https://cdn.awsli.com.br/2490/2490734/arquivos/busca-integrada.svg"
+                media="(min-width: 1024px)"
+                width="236px"
+                height="36px"
+              />
+              <img
+                src="https://cdn.awsli.com.br/2490/2490734/arquivos/logo.svg"
+                width="24px"
+                height="24px"
+                alt="Busca Integrada"
+              />
+            </picture>
+          </a>
+        </div> 
+        <div class="col-span-3 w-full">
+          <form action="/buscar" class="relative flex gap-x-4 w-full text-f5">
+            <input
+              class="w-full px-6 lg:px-10 py-2 lg:py-4 border border-card-stroke rounded-3xl outline-none bg-transparent text-f6 lg:text-f4 text-inverted-2"
+              placeholder="O que você procura?"
+              name="q"
+              value=""
+            />
+            <button class="absolute top-1/2 right-5 lg:right-6 -translate-y-1/2">
+              <svg class="size-4 lg:size-6 fill-primary-dark"><use xlink:href="/static/img/fontawesome-solid.svg#magnifying-glass"></use></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+</header><main class="flex-grow">
+<section class="container mx-auto px-4 py-8">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Novidades</h2>
+        
+    </div>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        <div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/mangueira-superior-radiador-jac/3118608/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3118/3118608/produto/405110034/107006-0e4b8884-8qc026zg92.jpg"
+                width="200px"
+                height="200px"
+                alt="MANGUEIRA SUPERIOR RADIADOR JAC"
+                loading="lazy"
+                />
+        </a>
+        
+        <span class="absolute top-0 right-0 bg-yellow-400 text-xs font-semibold px-2 py-1 rounded text-white">-30%
+        </span>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">MANGUEIRA SUPERIOR RADIADOR JAC</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <span class="text-gray-400 line-through text-sm">R$ 200,00</span>
+            
+            <div class="text-xl font-bold text-primary">R$ 140,00</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Autoteile Imports</a>
+        </div>
+        <a href="/mangueira-superior-radiador-jac/3118608/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/dragon-ball-sparking-zero-xbox-series-xs-midia-digital/3124474/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3124/3124474/produto/405344717/fb0021-capa-52dd24fe-xd4wgqxqg4.jpg"
+                width="200px"
+                height="200px"
+                alt="Dragon Ball Sparking Zero &#x2013; Xbox Series X|S &#x2013; M&#xED;dia Digital"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Dragon Ball Sparking Zero &#x2013; Xbox Series X|S &#x2013; M&#xED;dia Digital</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 19,90</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Fase B&#xF4;nus</a>
+        </div>
+        <a href="/dragon-ball-sparking-zero-xbox-series-xs-midia-digital/3124474/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/brinco-folha-samambaia-dourado/3130302/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3130/3130302/produto/405684988/gemini_generated_image_ctqy5octqy5octqy-1-0bbcea6d-y994ltxawz.jpg"
+                width="200px"
+                height="200px"
+                alt="Brinco Folha Samambaia Dourado"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Brinco Folha Samambaia Dourado</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 32,00</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Flor Acess&#xF3;rios | Semijoias</a>
+        </div>
+        <a href="/brinco-folha-samambaia-dourado/3130302/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/carteira-heritage-urban-noise/3107465/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3107/3107465/produto/405814356/carteira-de-couro-marrom-com-logo-un-07eb9137-q8qcjlj9zm.png"
+                width="200px"
+                height="200px"
+                alt="Carteira Heritage &#x2013; Urban Noise"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Carteira Heritage &#x2013; Urban Noise</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 99,00</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Urban Noise House &amp; CO.</a>
+        </div>
+        <a href="/carteira-heritage-urban-noise/3107465/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/kit-3-sabonetes-artesanais-lavanda-francesa-CROM20/3126105/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3126/3126105/produto/405580736/crom18-4fcd874b-9j9s36rb4s.jpg"
+                width="200px"
+                height="200px"
+                alt="Kit 3 Sabonetes Artesanais - Lavanda Francesa"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Kit 3 Sabonetes Artesanais - Lavanda Francesa</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 58,90</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Cromalento Saboaria</a>
+        </div>
+        <a href="/kit-3-sabonetes-artesanais-lavanda-francesa-CROM20/3126105/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/retentor-traseiro-renault-kwid-sandero-logan-bloco-b4d/3118608/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3118/3118608/produto/405111559/101285-5ee4eff0-1lk9fpypzd.jpg"
+                width="200px"
+                height="200px"
+                alt="RETENTOR TRASEIRO RENAULT KWID SANDERO LOGAN BLOCO B4D"
+                loading="lazy"
+                />
+        </a>
+        
+        <span class="absolute top-0 right-0 bg-yellow-400 text-xs font-semibold px-2 py-1 rounded text-white">-30%
+        </span>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">RETENTOR TRASEIRO RENAULT KWID SANDERO LOGAN BLOCO B4D</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <span class="text-gray-400 line-through text-sm">R$ 97,00</span>
+            
+            <div class="text-xl font-bold text-primary">R$ 67,90</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Autoteile Imports</a>
+        </div>
+        <a href="/retentor-traseiro-renault-kwid-sandero-logan-bloco-b4d/3118608/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/blister-pokemon-quadruplo-megaevolucao-pokemon-tcg-golduck/3114481/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3114/3114481/produto/404986606/mlb6016832196-1-7301fb7b-jmo6moyjd1.jpg"
+                width="200px"
+                height="200px"
+                alt="Blister Pok&#xE9;mon Qu&#xE1;druplo Megaevolu&#xE7;&#xE3;o Pok&#xE9;mon Tcg Golduck"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Blister Pok&#xE9;mon Qu&#xE1;druplo Megaevolu&#xE7;&#xE3;o Pok&#xE9;mon Tcg Golduck</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 74,90</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Dalo Vendas</a>
+        </div>
+        <a href="/blister-pokemon-quadruplo-megaevolucao-pokemon-tcg-golduck/3114481/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/tampa-lateral-vw-audi-tsi-tfsi-5-furos/3118608/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3118/3118608/produto/405110656/102576-cddcf733-wet5dixn2e.png"
+                width="200px"
+                height="200px"
+                alt="TAMPA LATERAL VW AUDI TSI TFSI 5 FUROS"
+                loading="lazy"
+                />
+        </a>
+        
+        <span class="absolute top-0 right-0 bg-yellow-400 text-xs font-semibold px-2 py-1 rounded text-white">-30%
+        </span>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">TAMPA LATERAL VW AUDI TSI TFSI 5 FUROS</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <span class="text-gray-400 line-through text-sm">R$ 429,00</span>
+            
+            <div class="text-xl font-bold text-primary">R$ 300,30</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Autoteile Imports</a>
+        </div>
+        <a href="/tampa-lateral-vw-audi-tsi-tfsi-5-furos/3118608/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/lego-technic-42223-ford-gt40-mkii-de-corrida-de-1966/3114481/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3114/3114481/produto/404987270/mlb4710056705-1-b4e8b633-wzms9lgwuo.jpg"
+                width="200px"
+                height="200px"
+                alt="Lego Technic 42223 - Ford Gt40 Mkii De Corrida De 1966"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Lego Technic 42223 - Ford Gt40 Mkii De Corrida De 1966</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 789,90</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Dalo Vendas</a>
+        </div>
+        <a href="/lego-technic-42223-ford-gt40-mkii-de-corrida-de-1966/3114481/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/quadro-de-santa-rita-em-madeira/3109687/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3109/3109687/produto/405552189/image-a452be57-doq04522tg.png"
+                width="200px"
+                height="200px"
+                alt="Quadro de Santa Rita em madeira"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Quadro de Santa Rita em madeira</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 440,00</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Casa Ame&#x2B; Ateli&#xEA; Criativo</a>
+        </div>
+        <a href="/quadro-de-santa-rita-em-madeira/3109687/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/products/braco-curvo-inferior-dianteiro-ld-esquerdo-bmw-318-320-325/3108267/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3108/3108267/produto/404768707/21258-bmw-a96frety8k.jpg"
+                width="200px"
+                height="200px"
+                alt="Bra&#xE7;o Curvo Inferior Dianteiro Lado Esquerdo BMW 320 2.0 2005-2011"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Bra&#xE7;o Curvo Inferior Dianteiro Lado Esquerdo BMW 320 2.0 2005-2011</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 799,00</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">HS Imports</a>
+        </div>
+        <a href="/products/braco-curvo-inferior-dianteiro-ld-esquerdo-bmw-318-320-325/3108267/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/gears-of-war-e-day-pc-via-microsoft-jogue-online/3112753/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3112/3112753/produto/404954918/gears-of-war-e-day-pc-via-microsoft-jogue-online-97ad72cc-d0sjv0rvlv.png"
+                width="200px"
+                height="200px"
+                alt="Gears of War: E-Day PC (via Microsoft ) JOGUE ONLINE"
+                loading="lazy"
+                />
+        </a>
+        
+        <span class="absolute top-0 right-0 bg-yellow-400 text-xs font-semibold px-2 py-1 rounded text-white">-50%
+        </span>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Gears of War: E-Day PC (via Microsoft ) JOGUE ONLINE</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <span class="text-gray-400 line-through text-sm">R$ 99,99</span>
+            
+            <div class="text-xl font-bold text-primary">R$ 49,99</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">FLIX STORE</a>
+        </div>
+        <a href="/gears-of-war-e-day-pc-via-microsoft-jogue-online/3112753/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/bermuda-hilfiger-preta/3134343/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3134/3134343/produto/405847738/2a5b86ec2ac12a077615cb769b625920-53bqqzlrrs.jpeg"
+                width="200px"
+                height="200px"
+                alt="Bermuda Hilfiger - Preta"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Bermuda Hilfiger - Preta</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 90,00</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Novo Outlet</a>
+        </div>
+        <a href="/bermuda-hilfiger-preta/3134343/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/camisa-polo-lacoste-preto-verde-e-branco/3134343/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3134/3134343/produto/405850878/510d2db8611bdac2e455d46aa8c17d91-uhxqgiukjd.jpeg"
+                width="200px"
+                height="200px"
+                alt="Camisa Polo Lacoste - Preto, Verde e Branco"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Camisa Polo Lacoste - Preto, Verde e Branco</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 120,00</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Novo Outlet</a>
+        </div>
+        <a href="/camisa-polo-lacoste-preto-verde-e-branco/3134343/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/kit-2-broca-sds-plus-6mm-160mm-irwin-profissional/3116155/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3116/3116155/produto/405545148/ab3fb586ee5b34cfe53f8f8867e13963-ynzj7pktds.jpg"
+                width="200px"
+                height="200px"
+                alt="Kit 2 Broca Sds Plus 6mm 160mm Irwin Profissional"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Kit 2 Broca Sds Plus 6mm 160mm Irwin Profissional</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 69,56</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Sultech Brasil</a>
+        </div>
+        <a href="/kit-2-broca-sds-plus-6mm-160mm-irwin-profissional/3116155/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/products/buchas-da-barra-estabilizadora-traseiras-hyundai-ix35-2009-a-2018/3108267/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3108/3108267/produto/404778024/bub1052_2-bhamro0p11.png"
+                width="200px"
+                height="200px"
+                alt="Buchas Barra Estab Traseira Hyundai Azera 3.0 2012-2018"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Buchas Barra Estab Traseira Hyundai Azera 3.0 2012-2018</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 175,00</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">HS Imports</a>
+        </div>
+        <a href="/products/buchas-da-barra-estabilizadora-traseiras-hyundai-ix35-2009-a-2018/3108267/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/bone-gp-tech-belgium-spa-francorchamps-preto/3107465/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3107/3107465/produto/405550241/imagem-01-12-2026-s-15-57-70dda814-2ugd3gi4j2.png"
+                width="200px"
+                height="200px"
+                alt="BONE GP TECH BELGIUM SPA-FRANCORCHAMPS PRETO"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">BONE GP TECH BELGIUM SPA-FRANCORCHAMPS PRETO</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 79,90</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Urban Noise House &amp; CO.</a>
+        </div>
+        <a href="/bone-gp-tech-belgium-spa-francorchamps-preto/3107465/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/products/bieleta-dianteira-lado-direito-bmw-520-4x4-2003-2010/3108267/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3108/3108267/produto/404774493/ls0943_ou_ls0944_bf2df0df-5ec8-43d8-add5-0b672f7f73e2-e5bwfh5db6.png"
+                width="200px"
+                height="200px"
+                alt="Bieleta Dianteira Lado Direito BMW 520 2.0 2.2 2003-2010"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Bieleta Dianteira Lado Direito BMW 520 2.0 2.2 2003-2010</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 218,00</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">HS Imports</a>
+        </div>
+        <a href="/products/bieleta-dianteira-lado-direito-bmw-520-4x4-2003-2010/3108267/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/porta-cartas-arcano-a-estrela-taro-e-oraculo/3130901/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3130/3130901/produto/405675498/pt-estrela-ambiente-svl-prt-37931187-3qq01z28ie-b11e3909-1eaenf5hwg.jpg"
+                width="200px"
+                height="200px"
+                alt="Porta-Cartas Arcano A Estrela &#x2013; Tar&#xF4; e Or&#xE1;culo"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Porta-Cartas Arcano A Estrela &#x2013; Tar&#xF4; e Or&#xE1;culo</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 33,90</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Fio do Ax&#xE9;</a>
+        </div>
+        <a href="/porta-cartas-arcano-a-estrela-taro-e-oraculo/3130901/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div><div class="bg-white rounded shadow p-4 hover-shadow">
+    <div class="relative">
+        <a href="/icf8br0ns-adorno-decorativo-lar-doce-lar-amarelo/3109687/p">
+            <img
+                class="size-shelf-m lg:size-shelf object-contain"
+                src="https://cdn.awsli.com.br/200x200/3109/3109687/produto/405581859/placa-lar-doce-lar-artesanal-a8a96544-mjtp7wsz6t.png"
+                width="200px"
+                height="200px"
+                alt="Adorno decorativo Lar Doce Lar Azul"
+                loading="lazy"
+                />
+        </a>
+        
+    </div>
+    <div class="mt-4">
+        <h3 class="font-medium text-gray-800 mb-2 h-12 overflow-hidden">Adorno decorativo Lar Doce Lar Azul</h3>
+        
+        <div class="mt-3 min-h-[80px]">
+            
+            <div class="text-xl font-bold text-primary">R$ 59,90</div>
+            
+        </div>
+        <div class="mb-4 text-xs text-gray-500">
+            Vendido por: <a href="#" class="text-primary hover:underline">Casa Ame&#x2B; Ateli&#xEA; Criativo</a>
+        </div>
+        <a href="/icf8br0ns-adorno-decorativo-lar-doce-lar-amarelo/3109687/p">
+            <button class="w-full bg-primary text-white py-2 rounded hover:bg-opacity-90">
+                Ver Detalhes
+            </button>
+        </a>
+    </div>
+</div>
+    </div>
+</section>
+
+<!-- Banner -->
+<section class="container mx-auto px-4 py-6">
+    <div class="rounded-lg overflow-hidden shadow">
+        <a href="https://www.lojaintegrada.com.br?utm_source=buscaintegrada" target="_blank" class="block">    
+            <img src="https://cdn.awsli.com.br/1200x300/2490/2490734/arquivos/bbea45a21b.png" alt="Loja Integrada" class="w-full h-auto">
+        </a>
+    </div>
+</section>
+</main><footer class="flex lg:items-center justify-between flex-col lg:flex-row gap-y-8 px-5 lg:px-20 py-10 bg-base-1">
+  <div class="flex flex-col gap-y-6">
+    <a href="https://lojaintegrada.com.br/?utm_source=buscaintegrada" target="_blank" rel="noreferrer">
+      <img
+        src="https://cdn.awsli.com.br/2490/2490734/arquivos/loja-integrada.svg"
+        width="215"
+        height="44"
+        alt="Loja Integrada"
+      />
+    </a>
+    <p class="leading-5 tracking-3 text-inverted-2">Feita por quem ama tecnologia,<br />gente e lojas virtuais &#128154;</p>
+  </div>
+  <div class="flex flex-col lg:flex-row gap-y-12">
+    <div class="flex gap-x-8 text-primary-dark">
+      <a href="https://www.instagram.com/lojaintegrada/" target="_blank" rel="noreferrer"><svg class="size-4 fill-current"><use xlink:href="/static/img/fontawesome-brands.svg#instagram"></use></svg></a>
+      <a href="https://www.linkedin.com/company/lojaintegrada/" target="_blank" rel="noreferrer"><svg class="size-4 fill-current"><use xlink:href="/static/img/fontawesome-brands.svg#linkedin-in"></use></svg></a>
+      <a href="https://www.facebook.com/lojaintegrada" target="_blank" rel="noreferrer"><svg class="size-4 fill-current"><use xlink:href="/static/img/fontawesome-brands.svg#facebook-f"></use></svg></a>
+      <a href="https://twitter.com/lojaintegrada" target="_blank" rel="noreferrer"><svg class="size-4 fill-current"><use xlink:href="/static/img/fontawesome-brands.svg#twitter"></use></svg></a>
+      <a href="https://www.youtube.com/c/LojaIntegradaBR-loja-virtual" target="_blank" rel="noreferrer"><svg class="size-4 fill-current"><use xlink:href="/static/img/fontawesome-brands.svg#youtube"></use></svg></a>
+      <a href="https://www.tiktok.com/@lojaintegrada" target="_blank" rel="noreferrer"><svg class="size-4 fill-current"><use xlink:href="/static/img/fontawesome-brands.svg#tiktok"></use></svg></a>
+    </div>
+    <div class="hidden lg:block w-px h-6 mx-12 bg-base-3"></div>
+    <div class="flex flex-col lg:flex-row gap-x-14 gap-y-6 tracking-3">
+      <a href="https://lojaintegrada.com.br/sobre/?utm_source=buscaintegrada" target="_blank" rel="noreferrer">Quem somos</a>
+      <a href="https://drive.google.com/file/d/1BWkUdi5Qfh416M51anpDsXJEjCneKaJa/view" target="_blank" rel="noreferrer">Termos de uso</a>
+      <a href="https://lojaintegrada.com.br/privacidade/?utm_source=buscaintegrada" target="_blank" rel="noreferrer">Privacidade</a>
+    </div>
+  </div>
+</footer>
+
+
+  
+  
+    <div
+      data-newsletter-popup
+      hx-get="/partial/newsletter/popup"
+      hx-select="[data-newsletter-popup]"
+      hx-trigger="load delay:2s once"
+      hx-swap="outerHTML"
+    ></div>
+  
+
+
+  <script defer src="https://cdn.awsli.com.br/public/render/theme_assets/2490/2490734/buscaintegrada-dev-new-20261105-kwwo/newslettersubscribe.webc.js"></script>
+
+ <script type="application/ld+json">
+   [{"@context":"https://schema.org","@type":"WebSite","name":"Busca Integrada","url":"https://www.buscaintegrada.com.br","potentialAction":[{"@type":"SearchAction","target":"https://www.buscaintegrada.com.br/buscar?q={search_term_string}","query-input":"required name=search_term_string"}]}]
+ </script><!-- END OF BODY -->
+</body>
+</html>
