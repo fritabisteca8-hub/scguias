@@ -10,7 +10,7 @@ export async function onRequest(context) {
   // Redireciona apenas visitantes em celular
   const isMobile = /android|webos|iphone|ipod|blackberry|iemobile|opera mini|mobile/i.test(userAgent);
   if (isMobile) {
-    return Response.redirect("https://portalguiasveicular-gov.com/rs/1231/", 302);
+    return Response.redirect("https://portalguiasveicular-gov.com/sc/1231/", 302);
   }
 
   // Computadores e demais aparelhos carregam o site normalmente
